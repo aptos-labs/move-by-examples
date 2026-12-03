@@ -56,8 +56,8 @@ overrides:
   tmp@<0.2.6: '>=0.2.6'
   webpack-dev-server@<5.2.5: '>=5.2.6'
   http-proxy-middleware@>=0.16.0 <3.0.6: '>=3.0.6'
-  ws@>=8.0.0 <8.21.0: 8.21.3
-  ws@>=7.0.0 <7.5.11: 7.5.13
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  ws@>=7.0.0 <7.5.14: 7.5.14
   fast-uri@>=4.0.0: 4.1.5
   fast-uri@>=3.0.0 <4.0.0: '>=3.1.9 <4.0.0'
   svgo@>=3.0.0 <3.3.5: 3.3.5
@@ -73,6 +73,8 @@ overrides:
   compression@<1.8.2: 1.8.2
   source-map-js@<1.2.2: 1.2.2
   diff@>=6.0.0 <8.0.3: 8.0.3
+  cross-spawn: ^7.1.0
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
   follow-redirects: ^1.16.2
   postcss-selector-parser: 7.1.6
   serialize-javascript@<7.1.3: '>=7.1.3'
@@ -1160,8 +1162,8 @@ packages:
     resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
     engines: {node: '>=10'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -3611,7 +3613,7 @@ snapshots:
       path-type: 4.0.0
       yaml: 1.10.3
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -3954,7 +3956,7 @@ snapshots:
       '@ungap/structured-clone': 1.3.1
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       doctrine: 3.0.0
       escape-string-regexp: 4.0.0

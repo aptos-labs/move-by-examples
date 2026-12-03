@@ -16,7 +16,7 @@ minimumReleaseAgeExclude:
   - "@solana/web3.js@1.90.2"
   - "braces@3.0.3"
   - "ejs@3.1.10"
-  - ws@6.2.3 || 7.5.10 || 8.17.1
+  - ws@6.2.3 || 7.5.10 || 7.5.14 || 8.17.1 || 8.23.0
   - axios@1.7.4 || 1.8.2 || 1.12.0 || 1.13.5 || 1.15.0 || 1.15.1 || 1.15.2 || 1.20.0
   - "micromatch@4.0.8"
   - webpack@5.94.0 || 5.104.0 || 5.104.1
@@ -32,7 +32,7 @@ minimumReleaseAgeExclude:
   - "@babel/runtime@7.26.10"
   - "@babel/helpers@7.26.10"
   - "base-x@3.0.11"
-  - cross-spawn@6.0.6 || 7.0.5
+  - cross-spawn@6.0.6 || 6.0.7 || 7.0.5 || 7.1.0
   - "image-size@1.2.1"
   - brace-expansion@1.1.12 || 1.1.13 || 1.1.21 || 2.0.2 || 2.0.3 || 2.1.7
   - "on-headers@1.1.0"
@@ -102,8 +102,9 @@ overrides:
   "brace-expansion@>=2.0.0 <=2.0.1": ^2.0.2
   "braces@<3.0.3": ^3.0.3
   "cookie@<0.7.0": ^0.7.0
-  "cross-spawn@<6.0.6": ^6.0.6
+  "cross-spawn@<6.0.7": ^6.0.7
   "cross-spawn@>=7.0.0 <7.0.5": ^7.0.5
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.0
   "diff@>=4.0.0 <4.0.4": ^4.0.4
   "ejs@<3.1.10": ^3.1.10
   "express@<4.20.0": ^4.20.0
@@ -183,7 +184,7 @@ overrides:
   "minimatch@^3": ^3.1.4
   "minimatch@^9": ">=11.0.1"
   "minimatch@^10": ">=11.0.1"
-  cross-spawn: ^6.0.6
+  cross-spawn: ^6.0.7
   file-type: ^21.3.1
   "postcss@^8": ^8.5.10
   "@tootallnate/once": ^3.0.1
@@ -193,12 +194,14 @@ overrides:
   "@babel/plugin-transform-modules-systemjs@>=7.12.0 <=7.29.3": ">=7.29.4"
   "shell-quote@<1.11.0": ">=1.11.0"
   "tmp@<0.2.6": ">=0.2.6"
-  ws: ">=8.21.0"
+  ws: ">=8.23.0"
   "form-data@>=4.0.0 <4.0.6": ">=4.0.6"
   "launch-editor@<2.14.2": ">=2.14.2"
   "@babel/core@<=7.29.0": ">=7.29.6"
   "webpack-dev-server@<5.2.5": ">=5.2.6"
   "http-proxy-middleware@>=0.16.0 <3.0.6": ">=3.0.6"
+  "http-proxy-middleware@>=4.0.0-beta.0 <4.2.2": ">=4.2.2"
+  http-proxy-middleware: 4.2.2
   axios: ^1.20.0
   js-yaml: 4.3.2
   postcss: ^8.5.31
@@ -227,8 +230,10 @@ overrides:
   baseline-browser-mapping: ">=2.11.0"
   stream-json: ">=3.6.1"
   valibot: ">=1.4.2"
-  "ws@>=8.0.0 <8.21.0": 8.21.3
-  "ws@>=7.0.0 <7.5.11": 7.5.13
+  "terser@>=5.0.0 <5.51.3": ">=5.51.3"
+  terser: ">=5.51.3"
+  "ws@>=8.0.0 <8.23.0": 8.23.0
+  "ws@>=7.0.0 <7.5.14": 7.5.14
   "fast-uri@>=4.0.0": 4.1.5
   "fast-uri@>=3.0.0 <4.0.0": ">=3.1.9 <4.0.0"
   "svgo@>=3.0.0 <3.3.5": 3.3.5
