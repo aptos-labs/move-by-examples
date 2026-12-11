@@ -1,11 +1,11 @@
 import {
-  APTOS_CONNECT_ACCOUNT_URL,
-  AboutAptosConnect,
-  AboutAptosConnectEducationScreen,
+  PETRA_WEB_ACCOUNT_URL,
+  AboutPetraWeb,
+  AboutPetraWebEducationScreen,
   AptosPrivacyPolicy,
   WalletItem,
   groupAndSortWallets,
-  isAptosConnectWallet,
+  isPetraWebWallet,
   isInstallRequired,
   truncateAddress,
   useWallet,
@@ -59,9 +59,9 @@ export function WalletSelector() {
         <DropdownMenuItem onSelect={copyAddress} className="gap-2">
           <Copy className="h-4 w-4" /> Copy address
         </DropdownMenuItem>
-        {wallet && isAptosConnectWallet(wallet) && (
+        {wallet && isPetraWebWallet(wallet) && (
           <DropdownMenuItem asChild>
-            <a href={APTOS_CONNECT_ACCOUNT_URL} target="_blank" rel="noopener noreferrer" className="flex gap-2">
+            <a href={PETRA_WEB_ACCOUNT_URL} target="_blank" rel="noopener noreferrer" className="flex gap-2">
               <User className="h-4 w-4" /> Account
             </a>
           </DropdownMenuItem>
@@ -87,19 +87,19 @@ interface ConnectWalletDialogProps {
 
 function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
   const { wallets = [] } = useWallet();
-  const { aptosConnectWallets, availableWallets, installableWallets } = groupAndSortWallets(wallets);
+  const { petraWebWallets, availableWallets, installableWallets } = groupAndSortWallets(wallets);
 
-  const hasAptosConnectWallets = !!aptosConnectWallets.length;
+  const hasPetraWebWallets = !!petraWebWallets.length;
 
   return (
     <DialogContent className="max-h-screen overflow-auto">
-      <AboutAptosConnect renderEducationScreen={renderEducationScreen}>
+      <AboutPetraWeb renderEducationScreen={renderEducationScreen}>
         <DialogHeader>
           <DialogTitle className="flex flex-col text-center leading-snug">
-            {hasAptosConnectWallets ? (
+            {hasPetraWebWallets ? (
               <>
                 <span>Log in or sign up</span>
-                <span>with Social + Aptos Connect</span>
+                <span>with Social + Petra Web</span>
               </>
             ) : (
               "Connect Wallet"
@@ -107,16 +107,16 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
           </DialogTitle>
         </DialogHeader>
 
-        {hasAptosConnectWallets && (
+        {hasPetraWebWallets && (
           <div className="flex flex-col gap-2 pt-3">
-            {aptosConnectWallets.map((wallet) => (
-              <AptosConnectWalletRow key={wallet.name} wallet={wallet} onConnect={close} />
+            {petraWebWallets.map((wallet) => (
+              <PetraWebWalletRow key={wallet.name} wallet={wallet} onConnect={close} />
             ))}
             <p className="flex gap-1 justify-center items-center text-muted-foreground text-sm">
               Learn more about{" "}
-              <AboutAptosConnect.Trigger className="flex gap-1 py-3 items-center text-foreground">
-                Aptos Connect <ArrowRight size={16} />
-              </AboutAptosConnect.Trigger>
+              <AboutPetraWeb.Trigger className="flex gap-1 py-3 items-center text-foreground">
+                Petra Web <ArrowRight size={16} />
+              </AboutPetraWeb.Trigger>
             </p>
             <AptosPrivacyPolicy className="flex flex-col items-center py-1">
               <p className="text-xs leading-5">
@@ -153,7 +153,7 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
             </Collapsible>
           )}
         </div>
-      </AboutAptosConnect>
+      </AboutPetraWeb>
     </DialogContent>
   );
 }
@@ -189,7 +189,7 @@ function WalletRow({ wallet, onConnect }: WalletRowProps) {
   );
 }
 
-function AptosConnectWalletRow({ wallet, onConnect }: WalletRowProps) {
+function PetraWebWalletRow({ wallet, onConnect }: WalletRowProps) {
   return (
     <WalletItem wallet={wallet} onConnect={onConnect}>
       <WalletItem.ConnectButton asChild>
@@ -202,14 +202,14 @@ function AptosConnectWalletRow({ wallet, onConnect }: WalletRowProps) {
   );
 }
 
-function renderEducationScreen(screen: AboutAptosConnectEducationScreen) {
+function renderEducationScreen(screen: AboutPetraWebEducationScreen) {
   return (
     <>
       <DialogHeader className="grid grid-cols-[1fr_4fr_1fr] items-center space-y-0">
         <Button variant="ghost" size="icon" onClick={screen.cancel}>
           <ArrowLeft />
         </Button>
-        <DialogTitle className="leading-snug text-base text-center">About Aptos Connect</DialogTitle>
+        <DialogTitle className="leading-snug text-base text-center">About Petra Web</DialogTitle>
       </DialogHeader>
 
       <div className="flex h-[162px] pb-3 items-end justify-center">

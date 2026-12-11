@@ -35,6 +35,7 @@ minimumReleaseAgeExclude:
   - "websocket-driver@0.7.5"
   - "adm-zip@0.6.1"
   - react-router-dom@6.30.6 || 7.18.7
+  - '@aptos-labs/ts-sdk@8.0.2'
 overrides:
   "@babel/helpers@<7.26.10": ^7.26.10
   "ajv@<6.14.0": ^6.14.0

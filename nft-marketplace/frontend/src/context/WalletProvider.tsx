@@ -1,14 +1,15 @@
 "use client";
 
+import { Network } from "@aptos-labs/ts-sdk";
 import { AptosWalletAdapterProvider } from "@aptos-labs/wallet-adapter-react";
-import { PetraWallet } from "petra-plugin-wallet-adapter";
 import { ReactNode } from "react";
-
-const wallets = [new PetraWallet()];
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   return (
-    <AptosWalletAdapterProvider plugins={wallets} autoConnect={true}>
+    <AptosWalletAdapterProvider
+      autoConnect={true}
+      dappConfig={{ network: Network.TESTNET }}
+    >
       {children}
     </AptosWalletAdapterProvider>
   );
