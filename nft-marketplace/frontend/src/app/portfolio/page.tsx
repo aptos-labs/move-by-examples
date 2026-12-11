@@ -28,7 +28,7 @@ function PageContent() {
     );
   }
 
-  if (network?.chainId != NetworkToChainId[Network.TESTNET].toString()) {
+  if (network?.chainId !== NetworkToChainId[Network.TESTNET]) {
     return (
       <Alert status="info" variant="left-accent" marginY={8}>
         <AlertIcon />
@@ -37,5 +37,5 @@ function PageContent() {
     );
   }
 
-  return account && <Portfolio address={account.address} />;
+  return account && <Portfolio address={account.address.toString()} />;
 }

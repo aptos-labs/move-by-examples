@@ -1,8 +1,8 @@
 import {
-  APTOS_CONNECT_ACCOUNT_URL,
+  PETRA_WEB_ACCOUNT_URL,
   WalletItem,
-  getAptosConnectWallets,
-  isAptosConnectWallet,
+  getPetraWebWallets,
+  isPetraWebWallet,
   isInstallRequired,
   partitionWallets,
   truncateAddress,
@@ -57,9 +57,9 @@ export function WalletSelector() {
         <DropdownMenuItem onSelect={copyAddress} className="gap-2">
           <Copy className="h-4 w-4" /> Copy address
         </DropdownMenuItem>
-        {wallet && isAptosConnectWallet(wallet) && (
+        {wallet && isPetraWebWallet(wallet) && (
           <DropdownMenuItem asChild>
-            <a href={APTOS_CONNECT_ACCOUNT_URL} target="_blank" rel="noopener noreferrer" className="flex gap-2">
+            <a href={PETRA_WEB_ACCOUNT_URL} target="_blank" rel="noopener noreferrer" className="flex gap-2">
               <User className="h-4 w-4" /> Account
             </a>
           </DropdownMenuItem>
@@ -88,10 +88,10 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
 
   const {
     /** Wallets that use social login to create an account on the blockchain */
-    aptosConnectWallets,
+    petraWebWallets,
     /** Wallets that use traditional wallet extensions */
     otherWallets,
-  } = getAptosConnectWallets(wallets);
+  } = getPetraWebWallets(wallets);
 
   const {
     /** Wallets that are currently installed or loadable. */
@@ -102,18 +102,18 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
 
   return (
     <DialogContent className="max-h-screen overflow-auto">
-      {/* AptosConnect does not support file uploads, so we only show it on the public mint page when people want to mint an NFT */}
+      {/* Petra Web does not support file uploads, so we only show it on the public mint page when people want to mint an NFT */}
 
       <>
         <DialogHeader className="flex flex-col items-center">
           <DialogTitle className="flex flex-col text-center leading-snug">
             <span>Log in or sign up</span>
-            <span>with Social + Aptos Connect</span>
+            <span>with Social + Petra Web</span>
           </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-3 pt-3">
-          {aptosConnectWallets.map((wallet) => (
-            <AptosConnectWalletRow key={wallet.name} wallet={wallet} onConnect={close} />
+          {petraWebWallets.map((wallet) => (
+            <PetraWebWalletRow key={wallet.name} wallet={wallet} onConnect={close} />
           ))}
         </div>
         <div className="flex items-center gap-3 pt-4 text-muted-foreground">
@@ -177,7 +177,7 @@ function WalletRow({ wallet, onConnect }: WalletRowProps) {
   );
 }
 
-function AptosConnectWalletRow({ wallet, onConnect }: WalletRowProps) {
+function PetraWebWalletRow({ wallet, onConnect }: WalletRowProps) {
   return (
     <WalletItem wallet={wallet} onConnect={onConnect}>
       <WalletItem.ConnectButton asChild>

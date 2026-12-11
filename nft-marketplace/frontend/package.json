@@ -11,15 +11,14 @@
     "gen-abi": "./gen_abi.sh"
   },
   "dependencies": {
-    "@aptos-labs/ts-sdk": "^6.3.1",
-    "@aptos-labs/wallet-adapter-react": "^2.5.1",
+    "@aptos-labs/ts-sdk": "^8.0.2",
+    "@aptos-labs/wallet-adapter-react": "^10.0.1",
     "@chakra-ui/next-js": "^2.4.4",
     "@chakra-ui/react": "^2.10.10",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "framer-motion": "^11.18.2",
     "next": "15.5.29",
-    "petra-plugin-wallet-adapter": "^0.4.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

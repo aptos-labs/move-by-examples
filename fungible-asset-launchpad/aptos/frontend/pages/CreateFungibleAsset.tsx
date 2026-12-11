@@ -1,4 +1,4 @@
-import { isAptosConnectWallet, useWallet } from "@aptos-labs/wallet-adapter-react";
+import { isPetraWebWallet, useWallet } from "@aptos-labs/wallet-adapter-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
 // Internal components
@@ -97,7 +97,7 @@ export function CreateFungibleAsset() {
       <Header />
       <div className="flex flex-col md:flex-row items-start justify-between px-4 py-2 gap-4 max-w-screen-xl mx-auto">
         <div className="w-full md:w-2/3 flex flex-col gap-y-4 order-2 md:order-1">
-          {wallet && isAptosConnectWallet(wallet) && (
+          {wallet && isPetraWebWallet(wallet) && (
             <WarningAlert title="Wallet not supported">
               Google account is not supported when creating a Token. Please use a different wallet.
             </WarningAlert>
@@ -124,7 +124,7 @@ export function CreateFungibleAsset() {
                   </Label>
                 )}
                 <Input
-                  disabled={isUploading || !account || !wallet || isAptosConnectWallet(wallet)}
+                  disabled={isUploading || !account || !wallet || isPetraWebWallet(wallet)}
                   type="file"
                   className="hidden"
                   ref={inputRef}
